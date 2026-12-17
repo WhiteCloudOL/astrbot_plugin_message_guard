@@ -1,0 +1,85 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用消息防重复与防抖",
+    "default": true
+  },
+  "debounce_seconds": {
+    "type": "float",
+    "description": "防抖窗口（秒）",
+    "hint": "窗口内的新消息会重置计时并合并；设置为 0.1 到 30 秒。",
+    "default": 1.0
+  },
+  "max_debounce_seconds": {
+    "type": "float",
+    "description": "会话内每位发送者的防抖最大等待时间（秒）",
+    "hint": "窗口内新消息会重置计时，但从首条消息开始累计不会超过此上限；默认 30 秒。",
+    "default": 30.0
+  },
+  "repeat_threshold": {
+    "type": "int",
+    "description": "连续重复消息阈值",
+    "hint": "同一发送者在同一会话连续达到该次数的完全相同消息后，当前及后续相同消息都会被拦截。",
+    "default": 3
+  },
+  "usage_scope": {
+    "type": "string",
+    "description": "生效范围",
+    "options": ["both", "group", "private"],
+    "default": "both"
+  },
+  "merge_separator": {
+    "type": "string",
+    "description": "合并文本之间的分隔符",
+    "default": "\\n"
+  },
+  "max_messages_per_session": {
+    "type": "int",
+    "description": "单次防抖最多合并的消息数",
+    "default": 20
+  },
+  "max_sessions": {
+    "type": "int",
+    "description": "最多保留的会话与发送者组合的状态数",
+    "default": 1000
+  },
+  "session_ttl_seconds": {
+    "type": "int",
+    "description": "会话与发送者组合的状态过期时间（秒）",
+    "default": 3600
+  },
+  "classifier_enabled": {
+    "type": "bool",
+    "description": "启用句子完整度模型",
+    "hint": "需另装 requirements-classifier.txt（CPU）或 requirements-gpu.txt（GPU）。模型不可用时回退到纯计时防抖。",
+    "default": true
+  },
+  "model_type": {
+    "type": "string",
+    "description": "模型规格",
+    "options": ["small", "normal"],
+    "default": "small"
+  },
+  "execution_provider": {
+    "type": "string",
+    "description": "ONNX 执行设备",
+    "options": ["auto", "cpu", "cuda"],
+    "default": "cpu",
+    "hint": "默认 CPU。auto 会检测 CUDA，cuda 不可用时回退到 CPU。"
+  },
+  "classifier_threshold": {
+    "type": "float",
+    "description": "句子完整度阈值",
+    "default": 0.8
+  },
+  "classifier_short_delay": {
+    "type": "float",
+    "description": "模型判定完整时的最短防抖窗口（秒）",
+    "default": 1.0
+  },
+  "auto_download_model": {
+    "type": "bool",
+    "description": "模型缺失时自动从 ModelScope 下载",
+    "default": true
+  }
+}

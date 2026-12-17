@@ -1,0 +1,2 @@
+# Timer debounce and duplicate suppression use only AstrBot and the standard library.
+# For the optional classifier, install requirements-classifier.txt or requirements-gpu.txt.

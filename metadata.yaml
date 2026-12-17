@@ -1,0 +1,7 @@
+name: astrbot_plugin_message_guard
+display_name: 消息缓冲站·拒绝复读
+desc: 过滤会话内连续重复消息，并将短时间内连续消息合并后再交给 AstrBot。
+short_desc: 会话消息防重复与防抖合并
+author: AstrBot Community
+version: 1.0.1
+astrbot_version: ">=4.24.0"
