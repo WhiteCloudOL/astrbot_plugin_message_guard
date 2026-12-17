@@ -4,4 +4,5 @@ desc: 过滤会话内连续重复消息，并将短时间内连续消息合并�
 short_desc: 会话消息防重复与防抖合并
 author: AstrBot Community
 version: 1.0.1
+repo: https://github.com/WhiteCloudOL/astrbot_plugin_message_guard
 astrbot_version: ">=4.24.0"
